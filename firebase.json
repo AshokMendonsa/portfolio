@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "ashokmendonsa",
     "public": ".",
     "ignore": [
       "firebase.json",

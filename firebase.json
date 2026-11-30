@@ -3,7 +3,12 @@
     "public": ".",
     "ignore": [
       "firebase.json",
+      ".firebaserc",
+      ".git",
+      ".git/**",
+      ".firebase/**",
       "**/.*",
+      "**/.*/**",
       "**/node_modules/**",
       "README.md",
       "GITHUB_PROFILE_README.md",

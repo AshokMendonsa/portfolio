@@ -60,7 +60,7 @@ Designed around a two-column editorial layout:
 
 ### Verified NPTEL Credentials
 - **Generative AI for Computer Vision** — *IIT Guwahati* · **Elite (91% Consolidated)** · Assignments `25/25`, Proctored Exam `66/75` · Jul–Oct 2026 · Roll No: `NPTEL26CS104S967000190`
-- **Cloud Computing** — *IIT Kharagpur* · **Elite (61% Consolidated)** · Assignments `24.69/25`, Proctored Exam `36.71/75` · Jan–Apr 2026 · Roll No: `NPTEL26CS55S1067700173`
+- **Cloud Computing** — *IIT Kharagpur* · **Elite Certified** · Jan–Apr 2026 *(4 Credits)* · Roll No: `NPTEL26CS55S1067700173`
 
 ### Local Preview & Deploy
 ```bash

@@ -216,8 +216,8 @@ def create_resume(output_pdf_path):
         bullet_style
     ))
     story.append(Paragraph(
-        "&bull; <b>Cloud Computing (ELITE — 61% Consolidated)</b> &bull; IIT Kharagpur (Jan–Apr 2026, 12 weeks, 4 credits) &bull; "
-        "Assignments: 24.69/25, Exam: 36.71/75 &bull; Roll No: NPTEL26CS55S1067700173",
+        "&bull; <b>Cloud Computing (ELITE Certified)</b> &bull; IIT Kharagpur (Jan–Apr 2026, 12 weeks, 4 credits) &bull; "
+        "Roll No: NPTEL26CS55S1067700173",
         bullet_style
     ))
     story.append(Paragraph(

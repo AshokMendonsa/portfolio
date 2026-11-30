@@ -79,7 +79,7 @@
 | Credential | Institute | Score &amp; Standing | Period | Verification ID |
 | :--- | :--- | :--- | :--- | :--- |
 | **Generative AI for Computer Vision** | IIT Guwahati | **91% · ELITE** *(25/25 Assignments, 66/75 Exam)* | Jul–Oct 2026 *(4 Credits)* | `NPTEL26CS104S967000190` |
-| **Cloud Computing** | IIT Kharagpur | **61% · ELITE** *(24.69/25 Assignments, 36.71/75 Exam)* | Jan–Apr 2026 *(4 Credits)* | `NPTEL26CS55S1067700173` |
+| **Cloud Computing** | IIT Kharagpur | **ELITE Certified** | Jan–Apr 2026 *(4 Credits)* | `NPTEL26CS55S1067700173` |
 | **MS Office &amp; Tally** | Productivity &amp; Finance | Certified *(Excel, Word, PowerPoint, Tally)* | — | — |
 
 **Languages spoken:** `English` (Professional) · `Kannada` (Native) · `Konkani` (Native) · `Tulu` (Native) · `Japanese` (Elementary / JLPT N5)

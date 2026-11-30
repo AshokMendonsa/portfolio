@@ -1,6 +1,6 @@
 /**
  * Ashok Mendonsa — Portfolio Interactions
- * Smooth mouse spotlight, sticky-rail scrollspy, bot-safe email copy, and architecture notes.
+ * Dual-tone mouse spotlight, theme toggle, project filters, 5-language greeting, and bot-safe email copy.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,22 +8,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
-  // 1. Smooth interpolated mouse spotlight glow across the viewport (left rail + right content)
+  // 1. Theme toggle (Dark / Light)
+  const themeBtn = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('ashok_theme') || 'dark';
+  root.setAttribute('data-theme', savedTheme);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('ashok_theme', next);
+    });
+  }
+
+  // 2. Smooth interpolated mouse spotlight across sticky left rail + right content
   if (!prefersReducedMotion && !isTouch) {
-    let targetX = window.innerWidth * 0.28;
+    let targetX = window.innerWidth * 0.32;
     let targetY = window.innerHeight * 0.28;
     let currentX = targetX;
     let currentY = targetY;
     let rafId = null;
 
-    const tickSpotlight = () => {
+    const tick = () => {
       currentX += (targetX - currentX) * 0.16;
       currentY += (targetY - currentY) * 0.16;
       root.style.setProperty('--mx', `${currentX.toFixed(1)}px`);
       root.style.setProperty('--my', `${currentY.toFixed(1)}px`);
 
       if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
-        rafId = requestAnimationFrame(tickSpotlight);
+        rafId = requestAnimationFrame(tick);
       } else {
         rafId = null;
       }
@@ -34,66 +47,71 @@ document.addEventListener('DOMContentLoaded', () => {
       (e) => {
         targetX = e.clientX;
         targetY = e.clientY;
-        if (!rafId) {
-          rafId = requestAnimationFrame(tickSpotlight);
-        }
+        if (!rafId) rafId = requestAnimationFrame(tick);
       },
       { passive: true }
     );
-
-    // Subtle local sheen inside hovered cards
-    document.querySelectorAll('.card-row').forEach((card) => {
-      card.addEventListener(
-        'pointermove',
-        (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--card-x', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--card-y', `${e.clientY - rect.top}px`);
-        },
-        { passive: true }
-      );
-    });
   }
 
-  // 2. Scrollspy for sticky left navigation
+  // 3. Scrollspy for sticky left navigation
   const navLinks = Array.from(document.querySelectorAll('.rail-nav .nav-link'));
   const sections = Array.from(document.querySelectorAll('main section[id]'));
 
-  function setActiveNav(id) {
-    navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-    });
-  }
-
   if (sections.length && navLinks.length) {
-    const updateActiveOnScroll = () => {
-      const scrollMarker = window.scrollY + Math.min(220, window.innerHeight * 0.3);
+    const updateNav = () => {
+      const marker = window.scrollY + Math.min(220, window.innerHeight * 0.3);
       let activeId = sections[0].id;
 
-      for (const section of sections) {
-        if (section.offsetTop <= scrollMarker) {
-          activeId = section.id;
-        }
+      for (const sec of sections) {
+        if (sec.offsetTop <= marker) activeId = sec.id;
       }
-
-      // If scrolled to the very bottom, highlight last section
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 16) {
         activeId = sections[sections.length - 1].id;
       }
 
-      setActiveNav(activeId);
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+      });
     };
 
-    window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
-    updateActiveOnScroll();
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
   }
 
-  // 3. Client-side assembled email copy (keeps raw email out of static HTML)
+  // 4. Project domain filters
+  const filterBtns = document.querySelectorAll('.filter-chip');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      projectCards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.domain === filter;
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  // 5. Interactive 5-language greeting switcher
+  const langBtns = document.querySelectorAll('.lang-btn');
+  const langGreeting = document.getElementById('lang-greeting');
+  const langProficiency = document.getElementById('lang-proficiency');
+
+  langBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      langBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      if (langGreeting) langGreeting.textContent = btn.dataset.msg;
+      if (langProficiency) langProficiency.textContent = btn.dataset.lvl;
+    });
+  });
+
+  // 6. Client-side assembled email copy
   const USER_B64 = 'YXNob2ttZW5kb25zYTI0Njg='; // ashokmendonsa2468
   const HOST_B64 = 'Z21haWwuY29t';             // gmail.com
   const hpInput = document.getElementById('hp-verify');
 
-  function getEmailAddress() {
+  function getEmail() {
     if (hpInput && hpInput.value.trim() !== '') return '';
     try {
       return `${atob(USER_B64)}@${atob(HOST_B64)}`;
@@ -113,14 +131,14 @@ document.addEventListener('DOMContentLoaded', () => {
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
   }
 
-  function handleEmailCopy() {
-    const email = getEmailAddress();
+  function copyEmail() {
+    const email = getEmail();
     if (!email) return;
 
-    const label = document.getElementById('email-label');
-    const footerPreview = document.getElementById('footer-email-preview');
-    if (label) label.textContent = email;
-    if (footerPreview) footerPreview.textContent = `(${email})`;
+    const railText = document.getElementById('rail-email-text');
+    const footerText = document.getElementById('footer-email-label');
+    if (railText) railText.textContent = email;
+    if (footerText) footerText.textContent = email;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
@@ -132,12 +150,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  ['rail-email-btn', 'about-email-btn', 'footer-email-btn'].forEach((id) => {
+  ['rail-email-btn', 'footer-email-btn'].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('click', handleEmailCopy);
+    if (el) el.addEventListener('click', copyEmail);
   });
 
-  // 4. Architecture Notes Modal
+  // 7. Architecture notes modal
   const ARCH_NOTES = {
     freshcart: {
       eyebrow: 'Android · Team Lead',
@@ -191,39 +209,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalBody = document.getElementById('modal-body');
   const modalClose = document.getElementById('modal-close');
 
-  function openArchModal(key) {
+  function openModal(key) {
     const info = ARCH_NOTES[key];
     if (!info || !modal) return;
     modalEyebrow.textContent = info.eyebrow;
     modalTitle.textContent = info.title;
-    modalBody.innerHTML = `
-      <p>${info.summary}</p>
-      <ul>${info.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
-    `;
+    modalBody.innerHTML = `<p>${info.summary}</p><ul>${info.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     modalClose.focus();
   }
 
-  function closeArchModal() {
+  function closeModal() {
     if (!modal) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
   }
 
   document.querySelectorAll('.arch-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => openArchModal(btn.dataset.project));
+    btn.addEventListener('click', () => openModal(btn.dataset.project));
   });
-
-  if (modalClose) modalClose.addEventListener('click', closeArchModal);
+  if (modalClose) modalClose.addEventListener('click', closeModal);
   if (modal) {
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeArchModal();
+      if (e.target === modal) closeModal();
     });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
-      closeArchModal();
-    }
+    if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
   });
 });

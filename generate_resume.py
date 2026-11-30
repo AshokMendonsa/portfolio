@@ -111,7 +111,7 @@ def create_resume(output_pdf_path):
     contact_text = (
         'Udupi, Karnataka, India &nbsp;|&nbsp; '
         '<font color="#1D4ED8"><a href="mailto:ashokmendonsa2468@gmail.com">ashokmendonsa2468@gmail.com</a></font> &nbsp;|&nbsp; '
-        '<font color="#1D4ED8"><a href="https://www.linkedin.com/in/ashok-m-468476233/">linkedin.com/in/ashok-m-468476233</a></font> &nbsp;|&nbsp; '
+        '<font color="#1D4ED8"><a href="https://www.linkedin.com/in/ashokmendonsa/">linkedin.com/in/ashokmendonsa</a></font> &nbsp;|&nbsp; '
         '<font color="#1D4ED8"><a href="https://github.com/AshokMendonsa">github.com/AshokMendonsa</a></font>'
     )
     story.append(Paragraph(contact_text, contact_style))

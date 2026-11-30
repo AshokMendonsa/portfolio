@@ -144,7 +144,7 @@ def create_resume(output_pdf_path):
     story.append(Spacer(1, 2))
     story.append(make_header_table(
         "<b>Bachelor of Computer Applications (BCA)</b>",
-        "2022 – 2025",
+        "2022 – 2024",
         "Undergraduate Degree in Computer Applications &bull; 3-Member Capstone Delivery"
     ))
     story.append(Spacer(1, 3))

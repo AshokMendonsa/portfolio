@@ -21,25 +21,68 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Smooth interpolated mouse spotlight across sticky left rail + right content
+  // 2. Smooth elastic mouse pointer (spotlight + velocity-stretched ring + click ripple + magnetic pull)
   if (!prefersReducedMotion && !isTouch) {
+    const ring = document.getElementById('cursor-ring');
+    const dot = document.getElementById('cursor-dot');
+
     let targetX = window.innerWidth * 0.32;
     let targetY = window.innerHeight * 0.28;
-    let currentX = targetX;
-    let currentY = targetY;
+    let spotX = targetX;
+    let spotY = targetY;
+    let ringX = targetX;
+    let ringY = targetY;
+    let dotX = targetX;
+    let dotY = targetY;
+    let pressScale = 1;
+    let targetPressScale = 1;
+    let visible = false;
     let rafId = null;
 
     const tick = () => {
-      currentX += (targetX - currentX) * 0.16;
-      currentY += (targetY - currentY) * 0.16;
-      root.style.setProperty('--mx', `${currentX.toFixed(1)}px`);
-      root.style.setProperty('--my', `${currentY.toFixed(1)}px`);
+      spotX += (targetX - spotX) * 0.16;
+      spotY += (targetY - spotY) * 0.16;
+      root.style.setProperty('--mx', `${spotX.toFixed(1)}px`);
+      root.style.setProperty('--my', `${spotY.toFixed(1)}px`);
 
-      if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
+      dotX += (targetX - dotX) * 0.42;
+      dotY += (targetY - dotY) * 0.42;
+
+      const prevRingX = ringX;
+      const prevRingY = ringY;
+      ringX += (targetX - ringX) * 0.15;
+      ringY += (targetY - ringY) * 0.15;
+      pressScale += (targetPressScale - pressScale) * 0.28;
+
+      if (dot) {
+        dot.style.transform = `translate3d(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${pressScale.toFixed(3)})`;
+      }
+
+      if (ring) {
+        const vx = ringX - prevRingX;
+        const vy = ringY - prevRingY;
+        const speed = Math.hypot(vx, vy);
+        const stretch = Math.min(speed * 0.028, 0.36);
+        const angle = speed > 0.2 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
+        const sx = (1 + stretch) * pressScale;
+        const sy = (1 - stretch * 0.42) * pressScale;
+        ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      }
+
+      const moving =
+        Math.abs(targetX - ringX) > 0.2 ||
+        Math.abs(targetY - ringY) > 0.2 ||
+        Math.abs(targetPressScale - pressScale) > 0.005;
+
+      if (moving) {
         rafId = requestAnimationFrame(tick);
       } else {
         rafId = null;
       }
+    };
+
+    const ensureLoop = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
     };
 
     window.addEventListener(
@@ -47,10 +90,69 @@ document.addEventListener('DOMContentLoaded', () => {
       (e) => {
         targetX = e.clientX;
         targetY = e.clientY;
-        if (!rafId) rafId = requestAnimationFrame(tick);
+        if (!visible) {
+          visible = true;
+          spotX = ringX = dotX = targetX;
+          spotY = ringY = dotY = targetY;
+          if (ring) ring.classList.add('is-visible');
+          if (dot) dot.classList.add('is-visible');
+        }
+        const interactive = e.target.closest('a, button, .bento-card, .project-card, .cred-card');
+        if (ring) ring.classList.toggle('is-hovering', Boolean(interactive));
+        if (dot) dot.classList.toggle('is-hovering', Boolean(interactive));
+        ensureLoop();
       },
       { passive: true }
     );
+
+    window.addEventListener('pointerdown', (e) => {
+      targetPressScale = 0.78;
+      ensureLoop();
+
+      const ripple = document.createElement('span');
+      ripple.className = 'cursor-ripple';
+      ripple.style.setProperty('--rx', `${e.clientX}px`);
+      ripple.style.setProperty('--ry', `${e.clientY}px`);
+      document.body.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+    });
+
+    window.addEventListener('pointerup', () => {
+      targetPressScale = 1;
+      ensureLoop();
+    });
+
+    document.addEventListener('mouseleave', () => {
+      visible = false;
+      if (ring) ring.classList.remove('is-visible');
+      if (dot) dot.classList.remove('is-visible');
+    });
+
+    // Magnetic micro-pull on pill buttons
+    document.querySelectorAll('.btn-primary-pill, .btn-secondary-pill, .theme-btn, .filter-chip').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = '';
+      });
+    });
+
+    // Localized light sheen inside cards
+    document.querySelectorAll('.bento-card, .project-card, .cred-card, .tool-panel, .lang-widget').forEach((card) => {
+      card.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--cx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--cy', `${e.clientY - rect.top}px`);
+        },
+        { passive: true }
+      );
+    });
   }
 
   // 3. Scrollspy for sticky left navigation

@@ -22,6 +22,15 @@
     "trailingSlash": false,
     "headers": [
       {
+        "source": "**/*.@(html|css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
         "source": "**/*.@(jpg|jpeg|png|svg|webp|woff2)",
         "headers": [
           {

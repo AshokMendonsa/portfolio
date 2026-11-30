@@ -3,7 +3,7 @@
 <!-- Header Banner -->
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:0d9488&height=170&section=header&text=Ashok%20Mendonsa%20%E2%80%94%20Portfolio&fontSize=34&fontColor=e2e8f0&fontAlignY=38&desc=Software%20Engineer%20%C2%B7%20Android%20%26%20Full-Stack%20%C2%B7%20MCA%20'27&descAlignY=58&descSize=15" width="100%" alt="Ashok Mendonsa Portfolio Banner" />
 
-[![Hosted on Firebase](https://img.shields.io/badge/Hosted%20on-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=0f172a)](https://firebase.google.com/)
+[![Live Portfolio](https://img.shields.io/badge/Live%20Site-ashok--mendonsa--portfolio.web.app-FFCA28?style=for-the-badge&logo=firebase&logoColor=0f172a)](https://ashok-mendonsa-portfolio.web.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Ashok%20Mendonsa-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ashok-m-468476233/)
 [![NPTEL GenAI](https://img.shields.io/badge/NPTEL%20GenAI%20CV-Elite%2091%25%20(IIT%20Guwahati)-0d9488?style=for-the-badge)](./Ashok_Mendonsa_Resume.pdf)
 [![NPTEL Cloud](https://img.shields.io/badge/NPTEL%20Cloud%20Computing-Elite%20(IIT%20Kharagpur)-2563eb?style=for-the-badge)](./Ashok_Mendonsa_Resume.pdf)

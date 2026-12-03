@@ -1,86 +1,84 @@
 <div align="center">
 
-<!-- Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:0d9488&height=170&section=header&text=Ashok%20Mendonsa%20%E2%80%94%20Portfolio&fontSize=34&fontColor=e2e8f0&fontAlignY=38&desc=Software%20Engineer%20%C2%B7%20Android%20%26%20Full-Stack%20%C2%B7%20MCA%20'27&descAlignY=58&descSize=15" width="100%" alt="Ashok Mendonsa Portfolio Banner" />
+# Ashok Mendonsa - Engineering Portfolio
 
-[![Live Portfolio](https://img.shields.io/badge/Live%20Site-ashokmendonsa.web.app-FFCA28?style=for-the-badge&logo=firebase&logoColor=0f172a)](https://ashokmendonsa.web.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Ashok%20Mendonsa-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ashokmendonsa)
-[![NPTEL GenAI](https://img.shields.io/badge/NPTEL%20GenAI%20CV-Elite%2091%25%20(IIT%20Guwahati)-0d9488?style=for-the-badge)](./Ashok_Mendonsa_Resume.pdf)
-[![NPTEL Cloud](https://img.shields.io/badge/NPTEL%20Cloud%20Computing-Elite%20(IIT%20Kharagpur)-2563eb?style=for-the-badge)](./Ashok_Mendonsa_Resume.pdf)
+Personal software engineering portfolio built with semantic HTML5, modern CSS, and vanilla JavaScript, deployed on Firebase Hosting.
 
-</div>
+[![Live Site](https://img.shields.io/badge/Live%20Site-ashokmendonsa.web.app-0F172A?style=for-the-badge&logo=firebase&logoColor=FFCA28)](https://ashokmendonsa.web.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ashokmendonsa-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ashokmendonsa)
+[![GitHub](https://img.shields.io/badge/GitHub-AshokMendonsa-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AshokMendonsa)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
----
-
-## About This Site
-
-My personal engineering portfolio — built without heavy frameworks using **semantic HTML5**, **modern CSS**, and **vanilla JavaScript**, and configured for **Firebase Hosting**.
-
-Designed as a sticky-rail + vibrant Bento studio layout:
-- **Pinned identity rail** — avatar, role, highlight chips, Dark/Paper-Light toggle, and scroll-tracked section nav (`01`–`04`) that stays fixed while scrolling.
-- **Dual-tone mouse spotlight** — smooth `requestAnimationFrame` glow over a subtle dot-matrix canvas.
-- **Instant-scan Bento & domain accents** — distinct teal (Android), amber (Full-Stack), sky (Cloud/Team), and violet (ML) cards with interactive domain filters.
-- **5-language greeting card & architecture notes** — interactive greeting switcher (`English`, `ಕನ್ನಡ`, `कोंकणी`, `ತುಳು`, `日本語`) and project architecture modals.
-- **Scraper-safe contact** — client-side assembled email with a hidden honeypot.
-
----
-
-## Tech Stack Used & Featured
-
-<div align="left">
-
-**Languages**
-
-![Languages](https://skillicons.dev/icons?i=java,kotlin,py,cpp,js,php,mysql&theme=dark)
-
-**Web, Mobile & Data**
-
-![Frameworks](https://skillicons.dev/icons?i=androidstudio,django,spring,nodejs,express,html,css,mongodb,postgres,sklearn&theme=dark)
-
-**Cloud & Tooling**
-
-![Tools](https://skillicons.dev/icons?i=firebase,docker,git,github,linux,vscode&theme=dark)
+[Live Demo](https://ashokmendonsa.web.app) · [Design Overview](#design-and-architecture) · [Featured Projects](#featured-projects) · [Local Setup](#local-setup)
 
 </div>
 
 ---
 
-## Featured Projects Inside
+## Design and Architecture
+
+Built without front-end frameworks so initial load stays fast and CSP rules remain strict:
+
+- **Pinned Identity Rail** - Fixed sidebar displaying role metadata, Dark / Paper-Light theme switcher, and scroll-tracked section navigation (`01` to `04`).
+- **Dual-Tone Spotlight Canvas** - `requestAnimationFrame` pointer glow layered over a subtle dot-matrix grid.
+- **Domain-Color Bento Grid** - Project cards grouped and color-coded by stack (Android, Full-Stack Web, Cloud/Team, ML) with interactive domain filters and architecture blueprint modals.
+- **Multi-Language Greeting Switcher** - Cycles greetings across English, Kannada, Konkani, Tulu, and Japanese.
+- **Scraper-Protected Contact** - Client-side assembled contact action paired with a hidden honeypot field and strict CSP headers in [`firebase.json`](firebase.json).
+
+---
+
+## Tech Stack
+
+<div align="center">
+
+[![Languages](https://skillicons.dev/icons?i=html,css,js,py,java,kotlin,php,mysql)](https://skillicons.dev)
+
+[![Platforms and Tooling](https://skillicons.dev/icons?i=firebase,androidstudio,django,spring,nodejs,postgres,mongodb,docker,git)](https://skillicons.dev)
+
+</div>
+
+---
+
+## Featured Projects
 
 | Project | Role & Stack | Highlights |
 | :--- | :--- | :--- |
-| **[FreshCart Android Suite](https://github.com/AshokMendonsa/Freshcart_main_app_autoupdate)** | Android Lead · `Java` `Kotlin` `Room/SQLite` | Customer grocery app + [Admin Support App](https://github.com/AshokMendonsa/FreshCart_admin_support_app_autoupdate) with MVVM & offline cart persistence |
-| **Bespoke Furniture Platform** | Solo Full-Stack · `PHP PDO` `MySQL (3NF)` `Python` | Session-authenticated storefront with 3NF relational schema & Python batch catalog scripts |
-| **Freelancer Hiring Portal** | 3-Dev Capstone · `Python` `Django` `MongoDB` | Two-sided marketplace with role-separated dashboards and skill-filtered job feeds |
-| **EduPulse AI** | Analytics & ML · `Python` `Scikit-Learn` `Pandas` | Formative assessment risk-detection pipeline across 5,000+ records with K-Fold validation |
+| **[FreshCart Android Suite](https://github.com/AshokMendonsa/freshcart-android-suite)** | Android Lead · `Java` `Kotlin` `Firebase` `Stripe` `Node.js` | Two-app grocery delivery system (Customer/Vendor/Driver client + Admin Operations Console) with transactional stock updates and CI APK builds. |
+| **Bespoke Furniture Storefront** | Solo Full-Stack · `PHP PDO` `MySQL (3NF)` `Python` | Session-authenticated storefront using parameterized SQL queries, normalized relational tables, and Python CSV batch catalog scripts. |
+| **Freelancer Hiring Portal** | 3-Dev Capstone · `Python` `Django` `MongoDB` | Two-sided marketplace with role-separated dashboards and skill-filtered job feeds. |
+| **EduPulse AI** | Analytics & ML · `Python` `Scikit-Learn` `Pandas` | Formative assessment risk-detection pipeline trained across 5,000+ records with K-Fold validation. |
 
 ---
 
 <details>
-<summary><strong>NPTEL Certifications &amp; Local Run / Firebase Deploy Commands</strong></summary>
+<summary><strong>NPTEL Credentials &amp; Verification Summary</strong></summary>
 
-### Verified NPTEL Credentials
-- **Generative AI for Computer Vision** — *IIT Guwahati* · **Elite (91% Consolidated)** · Assignments `25/25`, Proctored Exam `66/75` · Jul–Oct 2026 · Roll No: `NPTEL26CS104S967000190`
-- **Cloud Computing** — *IIT Kharagpur* · **Elite Certified** · Jan–Apr 2026 *(4 Credits)* · Roll No: `NPTEL26CS55S1067700173`
+<br />
 
-### Local Preview & Deploy
-```bash
-# Preview locally with Firebase emulator
-npx -y firebase-tools@latest emulators:start --only hosting
-
-# Or serve statically with Python
-python -m http.server 8080
-
-# Deploy live to Firebase Hosting
-npx -y firebase-tools@latest deploy --only hosting
-```
+| Credential | Institute | Standing | Period |
+| :--- | :--- | :--- | :--- |
+| **Generative AI for Computer Vision** | IIT Guwahati (NPTEL) | **91% · Elite** *(25/25 Assignments, 66/75 Exam)* | Jul - Oct 2026 *(4 Credits)* |
+| **Cloud Computing** | IIT Kharagpur (NPTEL) | **Elite Certified** | Jan - Apr 2026 *(4 Credits)* |
 
 </details>
 
 ---
 
-<div align="center">
+## Local Setup
 
-If something here caught your eye, feel free to check out my repos or connect on [LinkedIn](https://www.linkedin.com/in/ashokmendonsa).
+```bash
+# Serve locally via Python
+python -m http.server 8080
 
-</div>
+# Or preview using the Firebase Hosting emulator
+npx -y firebase-tools@latest emulators:start --only hosting
+
+# Deploy to Firebase Hosting
+npx -y firebase-tools@latest deploy --only hosting
+```
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
